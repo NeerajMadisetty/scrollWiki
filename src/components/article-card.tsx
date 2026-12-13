@@ -1,15 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
 
-import { toRoman } from "@/lib/roman";
 import type { ArticleCard as Card } from "@/lib/types";
 
-/** A chapter in the contents: chapter number, a framed plate, title and hook. */
-export function ArticleCard({ card, number }: { card: Card; number: number }) {
+/** An entry in the contents: title, a framed plate, hook and reading time. */
+export function ArticleCard({ card }: { card: Card }) {
   return (
     <Link href={`/article/${card.slug}`} className="group block py-2 text-center">
-      <p className="smallcaps text-sm text-muted">Chapter {toRoman(number)}</p>
-      <h2 className="mt-1 text-[1.65rem] font-medium leading-tight [font-variation-settings:'opsz'_48] group-hover:text-accent group-active:text-accent">
+      <h2 className="text-[1.65rem] font-medium leading-tight [font-variation-settings:'opsz'_48] group-hover:text-accent group-active:text-accent">
         {card.title}
       </h2>
       <div className="plate mx-auto mt-4">

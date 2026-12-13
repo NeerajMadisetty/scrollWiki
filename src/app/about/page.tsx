@@ -17,7 +17,7 @@ export default function AboutPage() {
           ❦
         </span>
       </header>
-      <div className="book-prose chapter">
+      <div className="book-prose opening">
         <p>
           scrollWiki is an endless feed of Wikipedia articles, each condensed into a five-minute
           read. Open the app, pick something interesting, finish it in one sitting,

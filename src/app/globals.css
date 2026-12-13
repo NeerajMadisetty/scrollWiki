@@ -68,7 +68,7 @@ body::before {
   font-feature-settings: "kern", "liga", "lnum";
 }
 
-/* Centered fleuron used between sections and at the end of a chapter. */
+/* Centered fleuron used between sections and at the end of an article. */
 @utility fleuron {
   display: block;
   text-align: center;
@@ -137,8 +137,8 @@ body::before {
   font-style: italic;
 }
 
-/* Chapter opening: a two-line drop cap and a small-caps first line. */
-.book-prose.chapter > p:first-child::first-letter {
+/* Article opening: a two-line drop cap and a small-caps first line. */
+.book-prose.opening > p:first-child::first-letter {
   float: left;
   margin: 0.06em 0.08em 0 0;
   font-size: 3.35em;
@@ -149,7 +149,7 @@ body::before {
 }
 
 @supports (initial-letter: 2) or (-webkit-initial-letter: 2) {
-  .book-prose.chapter > p:first-child::first-letter {
+  .book-prose.opening > p:first-child::first-letter {
     float: none;
     margin: 0 0.1em 0 0;
     font-size: 1em;
@@ -159,7 +159,7 @@ body::before {
   }
 }
 
-.book-prose.chapter > p:first-child::first-line {
+.book-prose.opening > p:first-child::first-line {
   font-variant-caps: all-small-caps;
   letter-spacing: 0.05em;
 }

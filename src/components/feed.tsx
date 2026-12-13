@@ -56,7 +56,7 @@ export function Feed({ cards }: { cards: Card[] }) {
                 ⁂
               </span>
             )}
-            <ArticleCard card={card} number={i + 1} />
+            <ArticleCard card={card} />
           </li>
         ))}
       </ol>

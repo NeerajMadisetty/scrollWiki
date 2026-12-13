@@ -16,11 +16,11 @@ export default async function FeedPage() {
           ❦
         </span>
         <p className="smallcaps mt-5 text-sm text-muted">
-          {cards.length} chapters · five minutes each
+          {cards.length} articles · five minutes each
         </p>
       </header>
       {cards.length === 0 ? (
-        <p className="text-center italic text-muted">No chapters yet.</p>
+        <p className="text-center italic text-muted">No articles yet.</p>
       ) : (
         <Feed cards={cards} />
       )}

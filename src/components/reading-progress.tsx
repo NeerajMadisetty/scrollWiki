@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 
 /**
- * A book-style running head: back to contents, the chapter title, and time left,
+ * A book-style running head: back to contents, the article title, and time left,
  * with a hairline tracking how far `#article-body` has been read.
  */
 export function ReadingProgress({ title, minutes }: { title: string; minutes: number }) {

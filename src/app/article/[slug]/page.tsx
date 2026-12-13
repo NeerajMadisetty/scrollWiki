@@ -88,7 +88,7 @@ async function ArticleContent({ params }: Pick<PageProps<"/article/[slug]">, "pa
             </figure>
           )}
 
-          <div id="article-body" className="book-prose chapter">
+          <div id="article-body" className="book-prose opening">
             <Markdown>{article.body}</Markdown>
           </div>
 
