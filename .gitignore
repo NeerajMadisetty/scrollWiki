@@ -43,3 +43,6 @@ next-env.d.ts
 
 # Wikipedia source text fetched for condensing
 /.sources/
+
+# netlify
+/.netlify/
