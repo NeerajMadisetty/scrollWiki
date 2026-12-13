@@ -10,9 +10,9 @@ const ARTICLES_DIR = "content/articles";
 const BUNDLE_FILE = "content/articles.json";
 const SOURCES_DIR = ".sources";
 const WORDS_PER_MINUTE = 230;
-// 5-minute reads: rounds to 5 at 230 words per minute.
-const MIN_WORDS = 1050;
-const MAX_WORDS = 1250;
+// 4-minute reads: rounds to 4 at 230 words per minute.
+const MIN_WORDS = 810;
+const MAX_WORDS = 940;
 const TOPICS = new Set([
   "science", "nature", "space", "mathematics", "technology", "health",
   "history", "geography", "arts", "music-film", "society", "philosophy-religion",

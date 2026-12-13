@@ -16,7 +16,7 @@ export default async function FeedPage() {
           ❦
         </span>
         <p className="smallcaps mt-5 text-sm text-muted">
-          {cards.length} articles · five minutes each
+          {cards.length} articles · four minutes each
         </p>
       </header>
       {cards.length === 0 ? (

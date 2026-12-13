@@ -4,7 +4,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "scrollWiki",
     short_name: "scrollWiki",
-    description: "An endless feed of Wikipedia articles, condensed into 5-minute reads.",
+    description: "An endless feed of Wikipedia articles, condensed into 4-minute reads.",
     start_url: "/",
     display: "standalone",
     orientation: "portrait",

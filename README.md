@@ -1,6 +1,6 @@
 # scrollWiki
 
-A mobile-first web app with an endless feed of Wikipedia articles, each condensed by AI into a 5-minute read.
+A mobile-first web app with an endless feed of Wikipedia articles, each condensed by AI into a 4-minute read.
 
 Stack: Next.js (App Router, Cache Components) · Tailwind CSS · Supabase Postgres · Netlify.
 
@@ -26,7 +26,7 @@ Anyone can read published articles; only the service role (the generation script
 ## Articles
 
 Each article is a Markdown file in `content/articles/`, condensed from one Wikipedia revision into a
-5-minute read (1,050–1,250 words). Frontmatter records the source revision and the Commons image credit.
+4-minute read (810–940 words). Frontmatter records the source revision and the Commons image credit.
 
 ```sh
 npm run fetch-source -- "Octopus"      # fetch text, revision and lead image into .sources/

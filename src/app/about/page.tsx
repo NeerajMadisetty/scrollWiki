@@ -19,7 +19,7 @@ export default function AboutPage() {
       </header>
       <div className="book-prose opening">
         <p>
-          scrollWiki is an endless feed of Wikipedia articles, each condensed into a five-minute
+          scrollWiki is an endless feed of Wikipedia articles, each condensed into a four-minute
           read. Open the app, pick something interesting, finish it in one sitting,
           and tap straight into the next one.
         </p>
@@ -27,7 +27,7 @@ export default function AboutPage() {
         <h2>How articles are made</h2>
         <p>
           Each article starts from a Featured article on English Wikipedia, chosen by hand. An AI
-          model condenses it to about 1,050–1,250 words, using only facts from the source text and
+          model condenses it to about 810–940 words, using only facts from the source text and
           paraphrasing rather than quoting. A person skims every article before it is published.
           Biographies of living people are left out.
         </p>

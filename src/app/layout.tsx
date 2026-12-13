@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     template: "%s · scrollWiki",
   },
   description:
-    "An endless feed of Wikipedia articles, condensed into 5-minute reads.",
+    "An endless feed of Wikipedia articles, condensed into 4-minute reads.",
   applicationName: "scrollWiki",
   appleWebApp: {
     capable: true,
