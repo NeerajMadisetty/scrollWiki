@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import Markdown from "react-markdown";
 
 import { Attribution } from "@/components/attribution";
@@ -32,7 +33,17 @@ export async function generateMetadata({
   };
 }
 
-export default async function ArticlePage({ params }: PageProps<"/article/[slug]">) {
+export default function ArticlePage({ params }: PageProps<"/article/[slug]">) {
+  // Prerendered articles render fully at build time. For any other slug the
+  // params are only known at request time, so they're awaited inside Suspense.
+  return (
+    <Suspense>
+      <ArticleContent params={params} />
+    </Suspense>
+  );
+}
+
+async function ArticleContent({ params }: Pick<PageProps<"/article/[slug]">, "params">) {
   const { slug } = await params;
   const [article, cards] = await Promise.all([getArticle(slug), getArticleCards()]);
   if (!article) notFound();

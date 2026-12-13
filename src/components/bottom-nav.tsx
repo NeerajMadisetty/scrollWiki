@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { Suspense } from "react";
 
 const ITEMS = [
   { href: "/", label: "Feed", icon: FeedIcon },
@@ -9,36 +10,48 @@ const ITEMS = [
 ] as const;
 
 export function BottomNav() {
-  const pathname = usePathname();
-
   return (
     <nav
       aria-label="Main"
       className="fixed inset-x-0 bottom-0 z-20 border-t border-border bg-background/90 pb-[env(safe-area-inset-bottom)] backdrop-blur"
     >
-      <ul className="mx-auto flex h-(--nav-height) max-w-md">
-        {ITEMS.map(({ href, label, icon: Icon }) => {
-          const active =
-            href === "/"
-              ? pathname === "/" || pathname.startsWith("/article/")
-              : pathname.startsWith(href);
-          return (
-            <li key={href} className="flex-1">
-              <Link
-                href={href}
-                aria-current={active ? "page" : undefined}
-                className={`flex h-full min-h-11 flex-col items-center justify-center gap-0.5 text-xs font-medium ${
-                  active ? "text-accent" : "text-muted"
-                }`}
-              >
-                <Icon />
-                {label}
-              </Link>
-            </li>
-          );
-        })}
-      </ul>
+      {/* The current path is only known at request time for pages that weren't prerendered. */}
+      <Suspense fallback={<NavItems pathname={null} />}>
+        <CurrentNavItems />
+      </Suspense>
     </nav>
+  );
+}
+
+function CurrentNavItems() {
+  return <NavItems pathname={usePathname()} />;
+}
+
+function NavItems({ pathname }: { pathname: string | null }) {
+  return (
+    <ul className="mx-auto flex h-(--nav-height) max-w-md">
+      {ITEMS.map(({ href, label, icon: Icon }) => {
+        const active =
+          pathname !== null &&
+          (href === "/"
+            ? pathname === "/" || pathname.startsWith("/article/")
+            : pathname.startsWith(href));
+        return (
+          <li key={href} className="flex-1">
+            <Link
+              href={href}
+              aria-current={active ? "page" : undefined}
+              className={`flex h-full min-h-11 flex-col items-center justify-center gap-0.5 text-xs font-medium ${
+                active ? "text-accent" : "text-muted"
+              }`}
+            >
+              <Icon />
+              {label}
+            </Link>
+          </li>
+        );
+      })}
+    </ul>
   );
 }
 
