@@ -41,6 +41,12 @@ readers only load static pages from the CDN. Rebuild the site after publishing n
 The feed is shuffled in the browser once per visit (kept in `sessionStorage`), and "Next article"
 follows that order.
 
+## Deploy
+
+Netlify builds and deploys every push to `main` (build settings are in `netlify.toml`).
+The site needs `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` set in Netlify.
+Articles are read at build time, so after publishing articles, trigger a new deploy.
+
 ## Icons
 
 `node scripts/make-icons.mjs` regenerates the favicon, Apple touch icon and PWA icons.
