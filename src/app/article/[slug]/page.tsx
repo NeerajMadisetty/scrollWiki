@@ -5,7 +5,7 @@ import { Suspense } from "react";
 import Markdown from "react-markdown";
 
 import { Attribution } from "@/components/attribution";
-import { NextArticle } from "@/components/next-article";
+import { ArticleNav } from "@/components/article-nav";
 import { ReadingProgress } from "@/components/reading-progress";
 import { getArticle, getArticleCards } from "@/lib/articles";
 
@@ -99,7 +99,7 @@ async function ArticleContent({ params }: Pick<PageProps<"/article/[slug]">, "pa
           <Attribution article={article} />
         </article>
 
-        <NextArticle cards={cards} current={article.slug} />
+        <ArticleNav cards={cards} current={article.slug} />
       </main>
     </>
   );
