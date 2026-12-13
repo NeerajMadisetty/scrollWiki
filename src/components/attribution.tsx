@@ -16,40 +16,41 @@ export function Attribution({ article }: { article: Article }) {
   const reportUrl = process.env.NEXT_PUBLIC_REPORT_ISSUE_URL;
 
   return (
-    <footer className="mt-12 space-y-4 border-t border-border pt-6 text-sm leading-relaxed text-muted">
+    <footer className="mt-10 space-y-3 text-sm leading-relaxed text-muted [&_a]:underline [&_a]:decoration-border [&_a]:underline-offset-2">
       <a
         href={article.source_url}
-        className="flex min-h-11 items-center justify-center rounded-xl border border-border bg-surface px-4 font-medium text-foreground"
+        className="smallcaps mx-auto flex min-h-11 w-fit items-center px-4 text-base text-accent no-underline!"
       >
         Read the full article on Wikipedia ↗
       </a>
-      <p>
+      <h2 className="smallcaps pt-2 text-center text-sm text-foreground">A note on sources</h2>
+      <p className="hyphens-auto">
         Condensed by AI from the Wikipedia article{" "}
-        <a href={article.source_url} className="underline">
+        <a href={article.source_url}>
           {article.source_title}
         </a>{" "}
         (
         {revisionUrl ? (
-          <a href={revisionUrl} className="underline">
+          <a href={revisionUrl}>
             revision used
           </a>
         ) : (
           "revision used"
         )}
         ,{" "}
-        <a href={historyUrl} className="underline">
+        <a href={historyUrl}>
           authors
         </a>
         ). The text has been shortened and rewritten. It is available under the{" "}
-        <a href={LICENSE_URL} className="underline" rel="license">
+        <a href={LICENSE_URL} rel="license">
           Creative Commons Attribution-ShareAlike 4.0 License
         </a>
         .
       </p>
       {article.image_url && (
-        <p>
+        <p className="hyphens-auto">
           Image:{" "}
-          <a href={article.image_source_url!} className="underline">
+          <a href={article.image_source_url!}>
             {article.image_author}
           </a>
           , {article.image_license}, via Wikimedia Commons.
@@ -59,7 +60,6 @@ export function Attribution({ article }: { article: Article }) {
         <p>
           <a
             href={`${reportUrl}${reportUrl.includes("?") ? "&" : "?"}article=${encodeURIComponent(article.slug)}`}
-            className="underline"
           >
             Report an issue with this article
           </a>

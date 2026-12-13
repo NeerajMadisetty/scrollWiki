@@ -1,17 +1,15 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Source_Serif_4 } from "next/font/google";
+import { Literata } from "next/font/google";
 
 import { BottomNav } from "@/components/bottom-nav";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+// Literata was designed for long reading in e-books; opsz gives a display cut for titles and drop caps.
+const literata = Literata({
+  variable: "--font-literata",
   subsets: ["latin"],
-});
-
-const sourceSerif = Source_Serif_4({
-  variable: "--font-source-serif",
-  subsets: ["latin"],
+  style: ["normal", "italic"],
+  axes: ["opsz"],
 });
 
 export const metadata: Metadata = {
@@ -32,8 +30,8 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   viewportFit: "cover",
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#fbfaf7" },
-    { media: "(prefers-color-scheme: dark)", color: "#121211" },
+    { media: "(prefers-color-scheme: light)", color: "#f5efe3" },
+    { media: "(prefers-color-scheme: dark)", color: "#1c1915" },
   ],
 };
 
@@ -41,9 +39,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${sourceSerif.variable} h-full antialiased`}
+      className={`${literata.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col font-sans pb-[calc(var(--nav-height)+env(safe-area-inset-bottom))]">
+      <body className="flex min-h-full flex-col font-serif">
         {children}
         <BottomNav />
       </body>

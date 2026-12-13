@@ -3,7 +3,8 @@
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 
-import { ArticleCard } from "@/components/article-card";
+import Link from "next/link";
+
 import type { ArticleCard as Card } from "@/lib/types";
 import { useVisitOrder } from "@/lib/use-visit-order";
 
@@ -23,11 +24,18 @@ export function NextArticle({ cards, current }: { cards: Card[]; current: string
   if (!next) return null;
 
   return (
-    <section aria-labelledby="next-article" className="mt-10">
-      <h2 id="next-article" className="mb-3 text-xs font-semibold uppercase tracking-wide text-muted">
-        Next article
-      </h2>
-      <ArticleCard card={next} />
-    </section>
+    <Link
+      href={`/article/${next.slug}`}
+      className="group mt-12 block border-t border-border pt-8 pb-2 text-center"
+    >
+      <p className="smallcaps text-sm text-muted">Turn the page</p>
+      <p className="mt-2 text-2xl font-medium leading-tight [font-variation-settings:'opsz'_48] group-hover:text-accent group-active:text-accent">
+        {next.title}
+      </p>
+      <p className="mx-auto mt-2 max-w-[34ch] italic leading-relaxed text-muted">{next.hook}</p>
+      <span aria-hidden="true" className="mt-3 block text-2xl text-accent">
+        →
+      </span>
+    </Link>
   );
 }

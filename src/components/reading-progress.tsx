@@ -3,8 +3,11 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
-/** Thin progress bar and "X min left", tracking how far `#article-body` has been read. */
-export function ReadingProgress({ minutes }: { minutes: number }) {
+/**
+ * A book-style running head: back to contents, the chapter title, and time left,
+ * with a hairline tracking how far `#article-body` has been read.
+ */
+export function ReadingProgress({ title, minutes }: { title: string; minutes: number }) {
   const [progress, setProgress] = useState(0);
 
   useEffect(() => {
@@ -36,22 +39,31 @@ export function ReadingProgress({ minutes }: { minutes: number }) {
   const left = Math.ceil(minutes * (1 - progress));
 
   return (
-    <div className="sticky top-0 z-10 border-b border-border bg-background/90 pt-[env(safe-area-inset-top)] backdrop-blur">
-      <div className="mx-auto flex h-11 max-w-[65ch] items-center justify-between px-4 text-xs font-medium text-muted">
-        <Link href="/" className="-ml-2 flex min-h-11 items-center px-2 text-sm text-foreground">
-          ← Feed
+    <div className="sticky top-0 z-10 bg-background/95 pt-[env(safe-area-inset-top)] backdrop-blur">
+      <div className="mx-auto grid h-11 max-w-[65ch] grid-cols-[auto_1fr_auto] items-center gap-3 px-6 text-sm text-muted">
+        <Link
+          href="/"
+          aria-label="Back to contents"
+          className="smallcaps -ml-2 flex min-h-11 items-center px-2 text-foreground"
+        >
+          ‹ Contents
         </Link>
-        <span aria-live="off">{left > 0 ? `${left} min left` : "Finished"}</span>
+        <span className="truncate text-center italic">{title}</span>
+        <span aria-live="off" className="smallcaps">
+          {left > 0 ? `${left} min left` : "Finis"}
+        </span>
       </div>
-      <div
-        role="progressbar"
-        aria-label="Reading progress"
-        aria-valuemin={0}
-        aria-valuemax={100}
-        aria-valuenow={Math.round(progress * 100)}
-        className="h-0.5 bg-accent origin-left"
-        style={{ transform: `scaleX(${progress})` }}
-      />
+      <div className="h-px bg-border">
+        <div
+          role="progressbar"
+          aria-label="Reading progress"
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={Math.round(progress * 100)}
+          className="h-px origin-left bg-accent"
+          style={{ transform: `scaleX(${progress})` }}
+        />
+      </div>
     </div>
   );
 }

@@ -45,16 +45,21 @@ export function Feed({ cards }: { cards: Card[] }) {
   return (
     <>
       {/* Until the shuffled order is known the list stays hidden, so it never visibly reorders. */}
-      <ul
-        className={`feed-list flex flex-col gap-5 ${order ? "" : "invisible"}`}
+      <ol
+        className={`feed-list flex flex-col ${order ? "" : "invisible"}`}
         aria-busy={order ? undefined : true}
       >
-        {ordered.slice(0, shown).map((card) => (
+        {ordered.slice(0, shown).map((card, i) => (
           <li key={card.slug}>
-            <ArticleCard card={card} />
+            {i > 0 && (
+              <span aria-hidden="true" className="fleuron my-8">
+                ⁂
+              </span>
+            )}
+            <ArticleCard card={card} number={i + 1} />
           </li>
         ))}
-      </ul>
+      </ol>
       <noscript>
         <style>{`.feed-list{visibility:visible}`}</style>
       </noscript>

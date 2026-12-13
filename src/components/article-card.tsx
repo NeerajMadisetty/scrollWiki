@@ -1,47 +1,50 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import { toRoman } from "@/lib/roman";
 import type { ArticleCard as Card } from "@/lib/types";
 
-export function ArticleCard({ card }: { card: Card }) {
+/** A chapter in the contents: chapter number, a framed plate, title and hook. */
+export function ArticleCard({ card, number }: { card: Card; number: number }) {
   return (
-    <Link
-      href={`/article/${card.slug}`}
-      className="group block overflow-hidden rounded-2xl border border-border bg-surface transition-colors active:bg-border/40"
-    >
-      <CardImage card={card} />
-      <div className="p-4">
-        <h2 className="font-serif text-xl font-semibold leading-snug group-hover:text-accent">
-          {card.title}
-        </h2>
-        <p className="mt-1.5 text-[0.95rem] leading-relaxed text-muted">{card.hook}</p>
-        <p className="mt-3 text-xs font-medium uppercase tracking-wide text-muted">
-          {card.reading_minutes} min read
-        </p>
+    <Link href={`/article/${card.slug}`} className="group block py-2 text-center">
+      <p className="smallcaps text-sm text-muted">Chapter {toRoman(number)}</p>
+      <h2 className="mt-1 text-[1.65rem] font-medium leading-tight [font-variation-settings:'opsz'_48] group-hover:text-accent group-active:text-accent">
+        {card.title}
+      </h2>
+      <div className="plate mx-auto mt-4">
+        <CardImage card={card} />
       </div>
+      <p className="mx-auto mt-4 max-w-[34ch] text-[1.05rem] italic leading-relaxed text-muted">
+        {card.hook}
+      </p>
+      <p className="smallcaps mt-2 text-sm text-muted">
+        {card.reading_minutes} minute read
+      </p>
     </Link>
   );
 }
 
 function CardImage({ card }: { card: Card }) {
   if (!card.image_url) {
+    // No Commons image: an engraved-style initial instead.
     return (
       <div
         aria-hidden="true"
-        className="flex aspect-[16/9] items-center justify-center bg-gradient-to-br from-accent/25 to-accent/5 font-serif text-6xl text-accent/70"
+        className="flex aspect-[16/9] items-center justify-center border border-border/70 text-7xl font-medium text-accent [font-variation-settings:'opsz'_72]"
       >
         {card.title.charAt(0)}
       </div>
     );
   }
   return (
-    <div className="relative aspect-[16/9] bg-border/50">
+    <div className="relative aspect-[16/9] bg-border/40">
       <Image
         src={card.image_url}
         alt=""
         fill
         sizes="(max-width: 640px) 100vw, 640px"
-        className="object-cover"
+        className="object-cover sepia-[.12]"
       />
     </div>
   );

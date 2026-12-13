@@ -1,23 +1,25 @@
 @import "tailwindcss";
-@plugin "@tailwindcss/typography";
 
+/* Paper and ink. Dark mode is a warm "night reading" page, not a grey UI. */
 :root {
-  --background: #fbfaf7;
-  --surface: #ffffff;
-  --foreground: #1c1b19;
-  --muted: #6b6760;
-  --border: #e7e4dd;
-  --accent: #b4532a;
+  --background: #f5efe3;
+  --surface: #faf6ee;
+  --foreground: #2b2620;
+  --muted: #7a6f60;
+  --border: #ddd2bd;
+  --accent: #8a2e1c;
+  --grain-opacity: 0.35;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #121211;
-    --surface: #1c1c1a;
-    --foreground: #ecebe7;
-    --muted: #a19d95;
-    --border: #2e2d2a;
-    --accent: #e48a5c;
+    --background: #1c1915;
+    --surface: #24201b;
+    --foreground: #e8dfcf;
+    --muted: #a49882;
+    --border: #3a342b;
+    --accent: #d58e6c;
+    --grain-opacity: 0.18;
   }
 }
 
@@ -28,8 +30,8 @@
   --color-muted: var(--muted);
   --color-border: var(--border);
   --color-accent: var(--accent);
-  --font-sans: var(--font-geist-sans);
-  --font-serif: var(--font-source-serif);
+  --font-serif: var(--font-literata);
+  --font-sans: var(--font-literata);
 }
 
 /* Height of the bottom navigation bar, excluding the home-indicator inset. */
@@ -42,21 +44,129 @@ html {
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
+  color: var(--foreground);
+  font-feature-settings: "kern", "liga", "onum";
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* A faint paper grain over the whole page. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: var(--grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .28 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Small capitals for labels, running heads and section titles. */
+@utility smallcaps {
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.08em;
+  font-feature-settings: "kern", "liga", "lnum";
+}
+
+/* Centered fleuron used between sections and at the end of a chapter. */
+@utility fleuron {
+  display: block;
+  text-align: center;
+  color: var(--accent);
+  font-size: 1.25rem;
+  line-height: 1;
+  user-select: none;
+}
+
+/* Book typesetting: justified, hyphenated, indented paragraphs, no gaps between them. */
+.book-prose {
+  font-size: 1.1875rem;
+  line-height: 1.7;
+  max-width: 65ch;
+  font-variation-settings: "opsz" 16;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  hanging-punctuation: first;
+}
+
+.book-prose p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+/* Phone columns are too narrow to justify without gaps; justify once lines are long enough. */
+@media (min-width: 36rem) {
+  .book-prose p {
+    text-align: justify;
+  }
+}
+
+.book-prose p + p {
+  text-indent: 1.5em;
+}
+
+.book-prose a {
+  color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.15em;
+}
+
+/* Section headings: a fleuron, then the title in small capitals. */
+.book-prose h2 {
+  margin: 2.5rem 0 1rem;
+  text-align: center;
+  font-size: 1.05rem;
+  font-weight: 500;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.1em;
+  line-height: 1.4;
   color: var(--foreground);
 }
 
-/* Article body: 18px+, ~1.6 line height, 60–70 characters per line. */
-.article-prose {
-  --tw-prose-body: var(--foreground);
-  --tw-prose-headings: var(--foreground);
-  --tw-prose-links: var(--accent);
-  --tw-prose-bold: var(--foreground);
-  --tw-prose-quotes: var(--muted);
-  --tw-prose-quote-borders: var(--border);
-  --tw-prose-bullets: var(--muted);
-  --tw-prose-counters: var(--muted);
-  font-size: 1.1875rem;
-  line-height: 1.65;
-  max-width: 65ch;
+.book-prose h2::before {
+  content: "❧";
+  display: block;
+  margin-bottom: 0.75rem;
+  font-variant-caps: normal;
+  letter-spacing: 0;
+  font-size: 1.25rem;
+  color: var(--accent);
+}
+
+.book-prose em {
+  font-style: italic;
+}
+
+/* Chapter opening: a two-line drop cap and a small-caps first line. */
+.book-prose.chapter > p:first-child::first-letter {
+  float: left;
+  margin: 0.06em 0.08em 0 0;
+  font-size: 3.35em;
+  line-height: 0.9;
+  font-weight: 500;
+  font-variation-settings: "opsz" 72;
+  color: var(--accent);
+}
+
+@supports (initial-letter: 2) or (-webkit-initial-letter: 2) {
+  .book-prose.chapter > p:first-child::first-letter {
+    float: none;
+    margin: 0 0.1em 0 0;
+    font-size: 1em;
+    line-height: inherit;
+    -webkit-initial-letter: 2;
+    initial-letter: 2;
+  }
+}
+
+.book-prose.chapter > p:first-child::first-line {
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.05em;
+}
+
+/* Images are set like plates: a thin rule around them on the page. */
+.plate {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  padding: 0.5rem;
 }

@@ -5,13 +5,22 @@ export default async function FeedPage() {
   const cards = await getArticleCards();
 
   return (
-    <main className="mx-auto w-full max-w-xl px-4 pt-[max(1.25rem,env(safe-area-inset-top))] pb-8">
-      <header className="mb-5 flex items-baseline justify-between">
-        <h1 className="font-serif text-2xl font-bold tracking-tight">scrollWiki</h1>
-        <p className="text-sm text-muted">{cards.length} reads</p>
+    <main className="mx-auto w-full max-w-xl px-6 pt-[max(2.5rem,env(safe-area-inset-top))] pb-12">
+      {/* Title page */}
+      <header className="mb-10 text-center">
+        <h1 className="smallcaps text-[2.4rem] font-medium leading-none [font-variation-settings:'opsz'_72]">
+          scrollWiki
+        </h1>
+        <p className="mt-3 italic text-muted">Short readings from Wikipedia</p>
+        <span aria-hidden="true" className="fleuron mt-5">
+          ❦
+        </span>
+        <p className="smallcaps mt-5 text-sm text-muted">
+          {cards.length} chapters · five minutes each
+        </p>
       </header>
       {cards.length === 0 ? (
-        <p className="text-muted">No articles yet.</p>
+        <p className="text-center italic text-muted">No chapters yet.</p>
       ) : (
         <Feed cards={cards} />
       )}

@@ -50,40 +50,51 @@ async function ArticleContent({ params }: Pick<PageProps<"/article/[slug]">, "pa
 
   return (
     <>
-      <ReadingProgress minutes={article.reading_minutes} />
-      <main className="mx-auto w-full max-w-[65ch] px-4 pt-6 pb-10">
+      <ReadingProgress title={article.title} minutes={article.reading_minutes} />
+      <main className="mx-auto w-full max-w-[65ch] px-6 pt-10 pb-14">
         <article>
-          <header className="mb-6">
-            <p className="text-xs font-medium uppercase tracking-wide text-muted">
-              {article.reading_minutes} min read
+          <header className="mb-8 text-center">
+            <p className="smallcaps text-sm text-muted">
+              {article.reading_minutes} minute read
             </p>
-            <h1 className="mt-2 font-serif text-[2rem] font-bold leading-tight tracking-tight">
+            <h1 className="mt-3 text-[2.25rem] font-medium leading-[1.1] [font-variation-settings:'opsz'_72]">
               {article.title}
             </h1>
-            <p className="mt-3 text-lg leading-relaxed text-muted">{article.hook}</p>
+            <p className="mx-auto mt-4 max-w-[32ch] text-lg italic leading-relaxed text-muted">
+              {article.hook}
+            </p>
+            <span aria-hidden="true" className="fleuron mt-6">
+              ❦
+            </span>
           </header>
 
           {article.image_url && (
-            <figure className="-mx-4 mb-8 sm:mx-0">
-              <div className="relative aspect-[16/9] overflow-hidden bg-border/50 sm:rounded-2xl">
-                <Image
-                  src={article.image_url}
-                  alt=""
-                  fill
-                  preload
-                  sizes="(max-width: 640px) 100vw, 65ch"
-                  className="object-cover"
-                />
+            <figure className="mb-10">
+              <div className="plate">
+                <div className="relative aspect-[16/9] bg-border/40">
+                  <Image
+                    src={article.image_url}
+                    alt=""
+                    fill
+                    preload
+                    sizes="(max-width: 640px) 100vw, 65ch"
+                    className="object-cover sepia-[.12]"
+                  />
+                </div>
               </div>
-              <figcaption className="mt-2 px-4 text-xs text-muted sm:px-0">
+              <figcaption className="mt-2 text-center text-xs italic text-muted">
                 {article.image_author}, {article.image_license}, via Wikimedia Commons
               </figcaption>
             </figure>
           )}
 
-          <div id="article-body" className="article-prose prose font-serif dark:prose-invert">
+          <div id="article-body" className="book-prose chapter">
             <Markdown>{article.body}</Markdown>
           </div>
+
+          <span aria-hidden="true" className="fleuron mt-10">
+            ❦
+          </span>
 
           <Attribution article={article} />
         </article>

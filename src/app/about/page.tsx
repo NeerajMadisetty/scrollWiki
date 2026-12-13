@@ -7,11 +7,17 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <main className="mx-auto w-full max-w-[65ch] px-4 pt-[max(1.5rem,env(safe-area-inset-top))] pb-10">
-      <h1 className="font-serif text-[2rem] font-bold leading-tight tracking-tight">
-        About scrollWiki
-      </h1>
-      <div className="article-prose prose mt-6 font-serif dark:prose-invert">
+    <main className="mx-auto w-full max-w-[65ch] px-6 pt-[max(2.5rem,env(safe-area-inset-top))] pb-12">
+      <header className="mb-8 text-center">
+        <p className="smallcaps text-sm text-muted">Preface</p>
+        <h1 className="mt-3 text-[2.25rem] font-medium leading-[1.1] [font-variation-settings:'opsz'_72]">
+          About scrollWiki
+        </h1>
+        <span aria-hidden="true" className="fleuron mt-6">
+          ❦
+        </span>
+      </header>
+      <div className="book-prose chapter">
         <p>
           scrollWiki is an endless feed of Wikipedia articles, each condensed into a five-minute
           read. Open the app, pick something interesting, finish it in one sitting,
