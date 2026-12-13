@@ -1,1 +1,46 @@
 # scrollWiki
+
+A mobile-first web app with an endless feed of Wikipedia articles, each condensed by AI into a 5-minute read.
+
+Stack: Next.js (App Router, Cache Components) · Tailwind CSS · Supabase Postgres · Netlify.
+
+## Develop
+
+```sh
+npm install
+cp .env.example .env.local   # optional: without Supabase keys the app reads content/articles.json
+npm run dev
+```
+
+## Database
+
+The schema lives in `supabase/migrations/`. Apply it to a Supabase project with:
+
+```sh
+npx supabase link --project-ref <ref>
+npx supabase db push
+```
+
+Anyone can read published articles; only the service role (the generation script) can write.
+
+## Articles
+
+Each article is a Markdown file in `content/articles/`, condensed from one Wikipedia revision into a
+5-minute read (1,050–1,250 words). Frontmatter records the source revision and the Commons image credit.
+
+```sh
+npm run fetch-source -- "Octopus"      # fetch text, revision and lead image into .sources/
+npm run articles                       # validate every article and rebuild content/articles.json
+npm run publish-articles               # upsert into Supabase as drafts (add -- --publish to publish)
+```
+
+## How pages are built
+
+The feed (`/`) and every article (`/article/[slug]`) are prerendered at build time from Supabase, so
+readers only load static pages from the CDN. Rebuild the site after publishing new articles.
+The feed is shuffled in the browser once per visit (kept in `sessionStorage`), and "Next article"
+follows that order.
+
+## Icons
+
+`node scripts/make-icons.mjs` regenerates the favicon, Apple touch icon and PWA icons.

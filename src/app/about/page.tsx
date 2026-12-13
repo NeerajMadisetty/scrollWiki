@@ -1,0 +1,50 @@
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "About",
+  description: "What scrollWiki is, how its articles are made, and how they are licensed.",
+};
+
+export default function AboutPage() {
+  return (
+    <main className="mx-auto w-full max-w-[65ch] px-4 pt-[max(1.5rem,env(safe-area-inset-top))] pb-10">
+      <h1 className="font-serif text-[2rem] font-bold leading-tight tracking-tight">
+        About scrollWiki
+      </h1>
+      <div className="article-prose prose mt-6 font-serif dark:prose-invert">
+        <p>
+          scrollWiki is an endless feed of Wikipedia articles, each condensed into a five-minute
+          read. Open the app, pick something interesting, finish it in one sitting,
+          and tap straight into the next one.
+        </p>
+
+        <h2>How articles are made</h2>
+        <p>
+          Each article starts from a Featured article on English Wikipedia, chosen by hand. An AI
+          model condenses it to about 1,050–1,250 words, using only facts from the source text and
+          paraphrasing rather than quoting. A person skims every article before it is published.
+          Biographies of living people are left out.
+        </p>
+        <p>
+          AI can still make mistakes. Every article links to the full Wikipedia article it came
+          from, and to the exact revision that was used.
+        </p>
+
+        <h2>License</h2>
+        <p>
+          The article text is adapted from Wikipedia and is available under the{" "}
+          <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">
+            Creative Commons Attribution-ShareAlike 4.0 License
+          </a>
+          . The text has been shortened and rewritten; each article credits its source and links
+          to the list of its authors. Images come from Wikimedia Commons and are credited with
+          their author and license.
+        </p>
+        <p>
+          scrollWiki is an independent project. It is not affiliated with or endorsed by Wikipedia
+          or the Wikimedia Foundation.
+        </p>
+      </div>
+    </main>
+  );
+}
