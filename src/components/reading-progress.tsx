@@ -4,10 +4,10 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 
 /**
- * A book-style running head: back to contents, the article title, and time left,
- * with a hairline tracking how far `#article-body` has been read.
+ * A book-style running head: back to contents and the article title, with a hairline tracking
+ * how far `#article-body` has been read.
  */
-export function ReadingProgress({ title, minutes }: { title: string; minutes: number }) {
+export function ReadingProgress({ title }: { title: string }) {
   const [progress, setProgress] = useState(0);
 
   useEffect(() => {
@@ -36,11 +36,9 @@ export function ReadingProgress({ title, minutes }: { title: string; minutes: nu
     };
   }, []);
 
-  const left = Math.ceil(minutes * (1 - progress));
-
   return (
     <div className="sticky top-0 z-10 bg-background/95 pt-[env(safe-area-inset-top)] backdrop-blur">
-      <div className="mx-auto grid h-11 max-w-[65ch] grid-cols-[auto_1fr_auto] items-center gap-3 px-6 text-sm text-muted">
+      <div className="mx-auto grid h-11 max-w-[65ch] grid-cols-[auto_1fr] items-center gap-3 px-6 text-sm text-muted">
         <Link
           href="/"
           aria-label="Back to contents"
@@ -48,10 +46,7 @@ export function ReadingProgress({ title, minutes }: { title: string; minutes: nu
         >
           ‹ Contents
         </Link>
-        <span className="truncate text-center italic">{title}</span>
-        <span aria-live="off" className="smallcaps">
-          {left > 0 ? `${left} min left` : "Finis"}
-        </span>
+        <span className="truncate text-right italic">{title}</span>
       </div>
       <div className="h-px bg-border">
         <div

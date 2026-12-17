@@ -3,7 +3,6 @@ export type Article = {
   title: string;
   hook: string;
   body: string;
-  reading_minutes: number;
   image_url: string | null;
   image_author: string | null;
   image_license: string | null;

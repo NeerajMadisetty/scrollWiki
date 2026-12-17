@@ -55,7 +55,7 @@ async function ArticleContent({ params }: Pick<PageProps<"/article/[slug]">, "pa
 
   return (
     <>
-      <ReadingProgress title={article.title} minutes={article.reading_minutes} />
+      <ReadingProgress title={article.title} />
       <main className="mx-auto w-full max-w-[65ch] px-6 pt-10 pb-14">
         <article>
           <header className="mb-8 text-center">
