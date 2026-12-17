@@ -31,7 +31,7 @@ Each article is a Markdown file in `content/articles/`, condensed from one Wikip
 ```sh
 npm run fetch-source -- "Octopus"      # fetch text, revision and lead image into .sources/
 npm run articles                       # validate every article and rebuild content/articles.json
-npm run publish-articles               # upsert into Supabase as drafts (add -- --publish to publish)
+npm run publish-articles               # upsert into Supabase; new ones are drafts, existing keep their status (add -- --publish to publish)
 ```
 
 ## How pages are built

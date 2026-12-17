@@ -1,5 +1,6 @@
 // Loads content/articles.json into Supabase. Safe to re-run: articles are upserted by slug.
-// New and updated articles are saved as drafts unless --publish is given.
+// With --publish, articles are saved as published. Without it, new articles are saved as
+// drafts and existing ones keep their current status.
 // Usage: npm run publish-articles [-- --publish] [-- <slug> ...]
 // Needs NEXT_PUBLIC_SUPABASE_URL and SUPABASE_SECRET_KEY (service role) in .env.local.
 
@@ -49,11 +50,13 @@ for (const a of articles) {
         source_url: a.source_url,
         source_revision_id: a.source_revision_id,
         model: a.model,
-        status: publish ? "published" : "draft",
+        // Left out without --publish: new rows get the column default (draft) and
+        // existing rows keep their status.
+        ...(publish && { status: "published" }),
       },
       { onConflict: "slug" },
     )
-    .select("id")
+    .select("id, status")
     .single();
   if (error) throw new Error(`Saving ${a.slug} failed: ${error.message}`);
 
@@ -67,6 +70,6 @@ for (const a of articles) {
   const { error: linkError } = await db.from("article_topics").insert(links);
   if (linkError) throw new Error(`Saving topics for ${a.slug} failed: ${linkError.message}`);
 
-  console.log(`${publish ? "published" : "draft    "}  ${a.slug}`);
+  console.log(`${row.status.padEnd(9)}  ${a.slug}`);
 }
 console.log(`\n${articles.length} article(s) saved. Rebuild the site to show changes.`);
