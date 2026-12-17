@@ -30,9 +30,17 @@ Each article is a Markdown file in `content/articles/`, condensed from one Wikip
 
 ```sh
 npm run fetch-source -- "Octopus"      # fetch text, revision and lead image into .sources/
+npm run related -- octopus             # list the source's links; add titles, best first, to save up to 10 picks
 npm run articles                       # validate every article and rebuild content/articles.json
 npm run publish-articles               # upsert into Supabase; new ones are drafts, existing keep their status (add -- --publish to publish)
 ```
+
+## Further reading
+
+Each article ends with 0–3 suggestions. `related` in its frontmatter ranks up to 10 links from its
+Wikipedia source, identified by page ID, and they may point to articles scrollWiki doesn't have yet.
+Readers see the best-ranked ones that are published, then articles that picked this one.
+`npm test` covers the selection.
 
 ## How pages are built
 

@@ -5,6 +5,8 @@ topics: music-film, history
 source_title: Casablanca (film)
 source_url: https://en.wikipedia.org/wiki/Casablanca_(film)
 source_revision_id: 1390553506
+source_page_id: 57585
+related: 14045 Humphrey Bogart | 41562 Ingrid Bergman | 10802 Film noir | 3319088 As Time Goes By (song) | 20599016 Vichy France | 50030 La Marseillaise | 89326 Michael Curtiz | 4593958 The Maltese Falcon (1941 film) | 73236 Operation Torch | 63740 Peter Lorre
 image_url: https://upload.wikimedia.org/wikipedia/commons/b/b3/CasablancaPoster-Gold.jpg
 image_author: Bill Gold
 image_license: Public domain

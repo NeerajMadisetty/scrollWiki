@@ -5,6 +5,8 @@ topics: history, society
 source_title: Rosetta Stone
 source_url: https://en.wikipedia.org/wiki/Rosetta_Stone
 source_revision_id: 1390210511
+source_page_id: 26428
+related: 55434 Jean-François Champollion | 50953 Egyptian hieroglyphs | 17726 Library of Alexandria | 51624 Thomas Young (scientist) | 874 Ancient Egypt | 173395 Elgin Marbles | 5913449 French invasion of Egypt and Syria | 4675 British Museum | 23994 Ptolemaic dynasty | 12224 Great Pyramid of Giza
 image_url: https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Rosetta_Stone.JPG/1920px-Rosetta_Stone.JPG
 image_author: Hans Hillewaert
 image_license: CC BY-SA 4.0

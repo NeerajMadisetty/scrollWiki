@@ -5,6 +5,8 @@ topics: history
 source_title: Battle of Hastings
 source_url: https://en.wikipedia.org/wiki/Battle_of_Hastings
 source_revision_id: 1390536176
+source_page_id: 44667
+related: 49451 Bayeux Tapestry | 33917 William the Conqueror | 66662 Battle of Stamford Bridge | 40148 Harold Godwinson | 47752 Domesday Book | 66054 Harald Hardrada | 1935846 Harrying of the North | 495457 Varangian Guard | 46083 Halley's Comet | 68832 Norman Conquest
 image_url: https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Bayeux_Tapestry_scene57_Harold_death.jpg/1920px-Bayeux_Tapestry_scene57_Harold_death.jpg
 image_author: Myrabella
 image_license: Public domain

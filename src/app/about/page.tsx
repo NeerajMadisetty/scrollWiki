@@ -26,8 +26,8 @@ export default function AboutPage() {
 
         <h2>How articles are made</h2>
         <p>
-          Each article starts from a Featured article on English Wikipedia, chosen by hand. An AI
-          model condenses it to about 810–940 words, using only facts from the source text and
+          Each article starts from a well-developed article on English Wikipedia, chosen by hand. An
+          AI model condenses it to about 810–940 words, using only facts from the source text and
           paraphrasing rather than quoting. A person skims every article before it is published.
           Biographies of living people are left out.
         </p>

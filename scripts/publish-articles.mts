@@ -49,6 +49,7 @@ for (const a of articles) {
         source_title: a.source_title,
         source_url: a.source_url,
         source_revision_id: a.source_revision_id,
+        source_page_id: a.source_page_id,
         model: a.model,
         // Left out without --publish: new rows get the column default (draft) and
         // existing rows keep their status.
@@ -69,6 +70,25 @@ for (const a of articles) {
   if (clearError) throw new Error(`Clearing topics for ${a.slug} failed: ${clearError.message}`);
   const { error: linkError } = await db.from("article_topics").insert(links);
   if (linkError) throw new Error(`Saving topics for ${a.slug} failed: ${linkError.message}`);
+
+  const { error: clearRelatedError } = await db
+    .from("article_links")
+    .delete()
+    .eq("article_id", row.id);
+  if (clearRelatedError) {
+    throw new Error(`Clearing related for ${a.slug} failed: ${clearRelatedError.message}`);
+  }
+  if (a.related.length) {
+    const { error: relatedError } = await db.from("article_links").insert(
+      a.related.map((r, i) => ({
+        article_id: row.id,
+        target_page_id: r.page_id,
+        target_title: r.title,
+        rank: i + 1,
+      })),
+    );
+    if (relatedError) throw new Error(`Saving related for ${a.slug} failed: ${relatedError.message}`);
+  }
 
   console.log(`${row.status.padEnd(9)}  ${a.slug}`);
 }

@@ -5,6 +5,8 @@ topics: mathematics, history
 source_title: Pi
 source_url: https://en.wikipedia.org/wiki/Pi
 source_revision_id: 1391026049
+source_page_id: 23601
+related: 1844 Archimedes | 201359 Squaring the circle | 46740 Euler's identity | 47717 Srinivasa Ramanujan | 42515 Infinite monkey theorem | 12224 Great Pyramid of Giza | 667479 Buffon's needle problem | 20647689 Irrational number | 151762 Zu Chongzhi | 10913 Fractal
 ---
 
 Take any circle, measure the distance around it, and divide by the distance across it. You always get the same number: a little more than three. That number, written with the Greek letter π and pronounced "pie", is one of the most famous constants in mathematics. It turns up far beyond circles, in formulas for probability, quantum physics and the vibrations of a string, and people have spent four thousand years chasing its digits.

@@ -5,6 +5,8 @@ topics: space, science
 source_title: Black hole
 source_url: https://en.wikipedia.org/wiki/Black_hole
 source_revision_id: 1388698856
+source_page_id: 4650
+related: 34573309 Event Horizon Telescope | 173724 Hawking radiation | 21869 Neutron star | 12024 General relativity | 840191 Sagittarius A* | 8111079 Gravitational wave | 27680 Supernova | 157550 Karl Schwarzschild | 25239 Quasar | 39034 J. Robert Oppenheimer
 image_url: https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Black_hole_-_Messier_87_crop_max_res.jpg/1920px-Black_hole_-_Messier_87_crop_max_res.jpg
 image_author: Event Horizon Telescope
 image_license: CC BY 4.0

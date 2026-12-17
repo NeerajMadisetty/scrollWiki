@@ -5,6 +5,8 @@ topics: nature, science
 source_title: Octopus
 source_url: https://en.wikipedia.org/wiki/Octopus
 source_revision_id: 1390790933
+source_page_id: 22780
+related: 38011 Squid | 6446 Camouflage | 21005627 Kraken | 194068 Blue-ringed octopus | 5675394 Giant Pacific octopus | 20976520 Cuttlefish | 634032 Argonaut (animal) | 1564303 Mimic octopus | 87410 Coral reef | 42726 Cephalopod
 image_url: https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Octopus2.jpg/1920px-Octopus2.jpg
 image_author: Albert Kok
 image_license: CC BY-SA 3.0

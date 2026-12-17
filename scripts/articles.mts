@@ -13,6 +13,7 @@ const WORDS_PER_MINUTE = 230;
 // 4-minute reads: rounds to 4 at 230 words per minute.
 const MIN_WORDS = 810;
 const MAX_WORDS = 940;
+const MAX_RELATED = 10;
 const TOPICS = new Set([
   "science", "nature", "space", "mathematics", "technology", "health",
   "history", "geography", "arts", "music-film", "society", "philosophy-religion",
@@ -29,6 +30,9 @@ export type ArticleFile = {
   source_title: string;
   source_url: string;
   source_revision_id: number;
+  source_page_id: number;
+  /** Ranked picks to read next, best first; they need not be in scrollWiki yet. */
+  related: { page_id: number; title: string }[];
   image_url: string | null;
   image_author: string | null;
   image_license: string | null;
@@ -68,6 +72,11 @@ async function readArticle(file: string): Promise<ArticleFile> {
     source_title: fields.source_title,
     source_url: fields.source_url,
     source_revision_id: Number(fields.source_revision_id),
+    source_page_id: Number(fields.source_page_id),
+    related: (fields.related ?? "").split("|").map((r) => r.trim()).filter(Boolean).map((r) => {
+      const [, id, title] = r.match(/^(\d+) (.+)$/) ?? [];
+      return { page_id: Number(id), title: title ?? r };
+    }),
     image_url: fields.image_url ?? null,
     image_author: fields.image_author ?? null,
     image_license: fields.image_license ?? null,
@@ -83,6 +92,19 @@ async function validate(a: ArticleFile): Promise<string[]> {
   }
   if (!Number.isInteger(a.source_revision_id) || a.source_revision_id <= 0) {
     problems.push("missing source_revision_id");
+  }
+  if (!Number.isInteger(a.source_page_id) || a.source_page_id <= 0) {
+    problems.push("missing source_page_id (run `npm run related`)");
+  }
+  if (a.related.length > MAX_RELATED) {
+    problems.push(`${a.related.length} related picks (max ${MAX_RELATED})`);
+  }
+  for (const r of a.related) {
+    if (!Number.isInteger(r.page_id)) problems.push(`related pick without a page ID: "${r.title}"`);
+    if (r.page_id === a.source_page_id) problems.push("related to itself");
+  }
+  if (new Set(a.related.map((r) => r.page_id)).size !== a.related.length) {
+    problems.push("duplicate related picks");
   }
   if (a.hook && a.hook.length > 120) problems.push(`hook is ${a.hook.length} chars (max 120)`);
   if (a.topics.length < 1 || a.topics.length > 3) problems.push(`${a.topics.length} topics (need 1–3)`);

@@ -6,8 +6,9 @@ import Markdown from "react-markdown";
 
 import { Attribution } from "@/components/attribution";
 import { ArticleNav } from "@/components/article-nav";
+import { FurtherReading } from "@/components/further-reading";
 import { ReadingProgress } from "@/components/reading-progress";
-import { getArticle, getArticleCards } from "@/lib/articles";
+import { getArticle, getArticleCards, getRelatedCards } from "@/lib/articles";
 
 export async function generateStaticParams() {
   const cards = await getArticleCards();
@@ -45,7 +46,11 @@ export default function ArticlePage({ params }: PageProps<"/article/[slug]">) {
 
 async function ArticleContent({ params }: Pick<PageProps<"/article/[slug]">, "params">) {
   const { slug } = await params;
-  const [article, cards] = await Promise.all([getArticle(slug), getArticleCards()]);
+  const [article, cards, related] = await Promise.all([
+    getArticle(slug),
+    getArticleCards(),
+    getRelatedCards(slug),
+  ]);
   if (!article) notFound();
 
   return (
@@ -96,6 +101,7 @@ async function ArticleContent({ params }: Pick<PageProps<"/article/[slug]">, "pa
           <Attribution article={article} />
         </article>
 
+        <FurtherReading cards={related} />
         <ArticleNav cards={cards} current={article.slug} />
       </main>
     </>

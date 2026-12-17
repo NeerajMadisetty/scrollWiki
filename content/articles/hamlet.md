@@ -5,6 +5,8 @@ topics: arts, history
 source_title: Hamlet
 source_url: https://en.wikipedia.org/wiki/Hamlet
 source_revision_id: 1390700805
+source_page_id: 13554
+related: 32897 William Shakespeare | 24148790 Ophelia | 199185 Globe Theatre | 729006 To be, or not to be | 595911 Amleth | 7796320 Hamnet Shakespeare | 599456 First Folio | 44608 Sarah Bernhardt | 8485247 Yorick | 88678 The Lion King
 image_url: https://upload.wikimedia.org/wikipedia/commons/6/6a/Edwin_Booth_Hamlet_1870.jpg
 image_author: J. Gurney & Son, N.Y.
 image_license: Public domain

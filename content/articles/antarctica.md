@@ -5,6 +5,8 @@ topics: geography, nature
 source_title: Antarctica
 source_url: https://en.wikipedia.org/wiki/Antarctica
 source_revision_id: 1391189671
+source_page_id: 18959138
+related: 15021680 Amundsen's South Pole expedition | 97905 Lake Vostok | 19389113 Gondwana | 1291 Antarctic Treaty System | 23878 Penguin | 19817681 Tardigrade | 576660 McMurdo Dry Valleys | 46760 Terra Australis | 44183 Ozone depletion | 20611428 Southern Ocean
 image_url: https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Antarctica_%28orthographic_projection%29.svg/1920px-Antarctica_%28orthographic_projection%29.svg.png
 image_author: Heraldry
 image_license: CC BY-SA 3.0

@@ -5,6 +5,8 @@ topics: health, science
 source_title: Influenza
 source_url: https://en.wikipedia.org/wiki/Influenza
 source_revision_id: 1390133037
+source_page_id: 19572217
+related: 198796 Spanish flu | 24255 Pandemic | 444371 Antigenic shift | 1045705 Influenza vaccine | 1019908 Influenza A virus subtype H5N1 | 2321740 Cytokine storm | 62750956 COVID-19 pandemic | 957081 Oseltamivir | 66482586 1977 Russian flu | 22677497 Social distancing
 image_url: https://upload.wikimedia.org/wikipedia/commons/a/a4/EM_of_influenza_virus.jpg
 image_author: CDC / Cynthia Goldsmith, Terrence Tumpey
 image_license: Public domain
