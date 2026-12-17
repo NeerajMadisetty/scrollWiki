@@ -6,7 +6,7 @@ import { cacheLife } from "next/cache";
 import bundled from "../../content/articles.json";
 import type { Article, ArticleCard } from "./types";
 
-const CARD_COLUMNS = "slug, title, hook, reading_minutes, image_url";
+const CARD_COLUMNS = "slug, title, hook, image_url";
 const ARTICLE_COLUMNS =
   "slug, title, hook, body, reading_minutes, image_url, image_author, image_license, image_source_url, source_title, source_url, source_revision_id";
 
@@ -31,11 +31,10 @@ export async function getArticleCards(): Promise<ArticleCard[]> {
   const db = supabase();
   if (!db) {
     return localArticles.map(
-      ({ slug, title, hook, reading_minutes, image_url }) => ({
+      ({ slug, title, hook, image_url }) => ({
         slug,
         title,
         hook,
-        reading_minutes,
         image_url,
       }),
     );

@@ -16,5 +16,5 @@ export type Article = {
 /** The fields a feed card needs; article bodies never ship with the feed. */
 export type ArticleCard = Pick<
   Article,
-  "slug" | "title" | "hook" | "reading_minutes" | "image_url"
+  "slug" | "title" | "hook" | "image_url"
 >;

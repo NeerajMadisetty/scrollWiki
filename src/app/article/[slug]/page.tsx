@@ -54,10 +54,7 @@ async function ArticleContent({ params }: Pick<PageProps<"/article/[slug]">, "pa
       <main className="mx-auto w-full max-w-[65ch] px-6 pt-10 pb-14">
         <article>
           <header className="mb-8 text-center">
-            <p className="smallcaps text-sm text-muted">
-              {article.reading_minutes} minute read
-            </p>
-            <h1 className="mt-3 text-[2.25rem] font-medium leading-[1.1] [font-variation-settings:'opsz'_72]">
+            <h1 className="text-[2.25rem] font-medium leading-[1.1] [font-variation-settings:'opsz'_72]">
               {article.title}
             </h1>
             <p className="mx-auto mt-4 max-w-[32ch] text-lg italic leading-relaxed text-muted">

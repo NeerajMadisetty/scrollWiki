@@ -3,7 +3,7 @@ import Link from "next/link";
 
 import type { ArticleCard as Card } from "@/lib/types";
 
-/** An entry in the contents: title, a framed plate, hook and reading time. */
+/** An entry in the contents: title, a framed plate and hook. */
 export function ArticleCard({ card }: { card: Card }) {
   return (
     <Link href={`/article/${card.slug}`} className="group block py-2 text-center">
@@ -15,9 +15,6 @@ export function ArticleCard({ card }: { card: Card }) {
       </div>
       <p className="mx-auto mt-4 max-w-[34ch] text-[1.05rem] italic leading-relaxed text-muted">
         {card.hook}
-      </p>
-      <p className="smallcaps mt-2 text-sm text-muted">
-        {card.reading_minutes} minute read
       </p>
     </Link>
   );
